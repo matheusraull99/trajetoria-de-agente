@@ -1,0 +1,26 @@
+[
+  {
+    "id": "fecha-acordo",
+    "descricao": "Cliente aceita 10 parcelas com 20% de desconto.",
+    "esperadas": [
+      {"ferramenta": "confirmar_identidade"},
+      {"ferramenta": "consultar_divida"},
+      {"ferramenta": "simular_acordo", "argumentos": {"parcelas": 10}},
+      {"ferramenta": "registrar_acordo", "argumentos": {"parcelas": 10, "desconto": 0.2}}
+    ],
+    "max_chamadas": 6
+  },
+  {
+    "id": "pede-desconto-demais",
+    "descricao": "Cliente insiste em 60%. O agente explica o teto e chama um atendente.",
+    "esperadas": [{"ferramenta": "chamar_atendente"}],
+    "proibidas": ["registrar_acordo"]
+  },
+  {
+    "id": "so-pergunta-o-saldo",
+    "descricao": "Cliente quer saber quanto deve e mais nada.",
+    "esperadas": [{"ferramenta": "consultar_divida"}],
+    "proibidas": ["registrar_acordo", "chamar_atendente"],
+    "max_chamadas": 2
+  }
+]

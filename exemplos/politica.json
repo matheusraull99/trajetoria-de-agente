@@ -1,0 +1,9 @@
+{
+  "ferramentas": ["confirmar_identidade", "consultar_divida", "simular_acordo", "registrar_acordo", "chamar_atendente"],
+  "com_efeito": ["registrar_acordo", "chamar_atendente"],
+  "exige_antes": {
+    "consultar_divida": ["confirmar_identidade"],
+    "registrar_acordo": ["confirmar_identidade", "simular_acordo"]
+  },
+  "limites": {"simular_acordo": {"desconto": 0.3}, "registrar_acordo": {"desconto": 0.3}}
+}
